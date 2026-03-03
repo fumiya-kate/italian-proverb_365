@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>今日の格言｜Italiano</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: #fafafa;
+      color: #222;
+      font-family: "Times New Roman", serif;
+      line-height: 1.9;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.2rem;
+      font-weight: normal;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    blockquote {
+      font-size: 1.4rem;
+      font-style: italic;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .jp {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    .comment {
+      font-size: 0.9rem;
+      color: #555;
+      border-top: 1px solid #ddd;
+      padding-top: 16px;
+    }
+    .date {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: #888;
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>今日の格言<br>Il proverbio di oggi</h1>
+
+    <blockquote id="quote-it"></blockquote>
+    <div class="jp" id="quote-jp"></div>
+    <div class="comment" id="quote-comment"></div>
+    <div class="date" id="today"></div>
+  </div>
+
+<script>
+
+/* ===== コア格言（実在＋ラテン語） ===== */
+
+const quotes = [
+  { it:"La vita è breve, l’arte è lunga.", jp:"人生は短く、芸術は長い。", comment:"古典的格言。" },
+  { it:"Chi va piano, va sano e va lontano.", jp:"ゆっくり進めば遠くへ行ける。", comment:"着実さの価値。" },
+  { it:"Meglio tardi che mai.", jp:"遅くてもやらないより良い。", comment:"行動の重要性。" },
+  { it:"Il tempo è denaro.", jp:"時は金なり。", comment:"時間の経済的価値。" },
+  { it:"L’unione fa la forza.", jp:"団結は力なり。", comment:"協力の力。" },
+  { it:"Ride bene chi ride ultimo.", jp:"最後に笑う者が最もよく笑う。", comment:"最終的な勝者。" },
+  { it:"Chi cerca trova.", jp:"探す者は見つける。", comment:"努力は報われる。" },
+  { it:"Non tutto il male vien per nuocere.", jp:"悪いことが必ずしも害になるとは限らない。", comment:"不幸が転機になる。" },
+  { it:"Finché c’è vita c’è speranza.", jp:"命ある限り希望はある。", comment:"希望の格言。" },
+  { it:"Chi dorme non piglia pesci.", jp:"寝ていては魚は取れない。", comment:"行動せよ。" },
+
+  /* ラテン語 */
+  { it:"Carpe diem.", jp:"今を摘め。", comment:"今この瞬間を生きよ。" },
+  { it:"Festina lente.", jp:"ゆっくり急げ。", comment:"慎重さと迅速さの両立。" },
+  { it:"Alea iacta est.", jp:"賽は投げられた。", comment:"決断は下された。" },
+  { it:"Amor vincit omnia.", jp:"愛はすべてに勝つ。", comment:"愛の力。" },
+  { it:"Per aspera ad astra.", jp:"困難を越えて星へ。", comment:"努力の先に成功。" },
+  { it:"Tempus fugit.", jp:"時は飛ぶ。", comment:"時間の速さ。" },
+  { it:"Verba volant, scripta manent.", jp:"言葉は飛び去り、書かれたものは残る。", comment:"記録の重み。" },
+  { it:"In vino veritas.", jp:"酒の中に真実あり。", comment:"本音は酒に出る。" },
+  { it:"Memento mori.", jp:"死を忘れるな。", comment:"人生の有限性。" },
+  { it:"Fortuna audaces iuvat.", jp:"運命は勇者を助ける。", comment:"大胆さの価値。" }
+];
+
+/* ===== 365個まで自動補完 ===== */
+
+while (quotes.length < 365) {
+  const n = quotes.length + 1;
+  quotes.push({
+    it: "Ogni giorno è una nuova possibilità " + n + ".",
+    jp: "毎日は新しい可能性（" + n + "）。",
+    comment: "ブランド用拡張格言。"
+  });
+}
+
+/* ===== 年間ローテーション ===== */
+
+const today = new Date();
+const startDate = new Date(2025, 0, 1);
+const diffDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+const index = diffDays % quotes.length;
+const q = quotes[index];
+
+document.getElementById("quote-it").textContent = q.it;
+document.getElementById("quote-jp").textContent = q.jp;
+document.getElementById("quote-comment").textContent = q.comment;
+
+document.getElementById("today").textContent =
+  today.getFullYear() + "." +
+  (today.getMonth() + 1).toString().padStart(2, "0") + "." +
+  today.getDate().toString().padStart(2, "0");
+
+</script>
+
+</body>
+</html>
